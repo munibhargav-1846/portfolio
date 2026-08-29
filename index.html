@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>J Muni Bhargav Reddy — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<style>
+  :root {
+    --paper: #F6F2E9;
+    --paper-dim: #EFE9DA;
+    --ink: #1B1D29;
+    --ink-soft: rgba(27,29,41,0.65);
+    --rule: #DDD5C3;
+    --amber: #C97A2E;
+    --teal: #33544E;
+    --display: 'Fraunces', ui-serif, Georgia, serif;
+    --body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); }
+  body { font-family: var(--body); color: var(--ink); }
+  a { text-decoration: none; color: inherit; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .narrow { max-width: 720px; margin: 0 auto; }
+  .mid { max-width: 780px; margin: 0 auto; }
+
+  /* ---- nav ---- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246,242,233,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav .inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+  @media (min-width: 768px) { nav .inner { padding: 1rem 2.5rem; } }
+  .logo { font-family: var(--mono); font-weight: 700; letter-spacing: 0.05em; }
+  .nav-links { display: none; gap: 1.75rem; align-items: center; }
+  @media (min-width: 640px) { .nav-links { display: flex; } }
+  .nav-links a {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink-soft); transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 0.6; }
+
+  /* ---- eyebrow / headings ---- */
+  .eyebrow {
+    font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 0.9rem;
+    font-weight: 500; display: flex; align-items: center; gap: 6px;
+  }
+  h2.section-title {
+    font-family: var(--display); font-weight: 600; color: var(--ink);
+    font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 0.75rem;
+  }
+  section { padding: 5rem 1.5rem; }
+  @media (min-width: 768px) { section { padding: 7rem 2.5rem; } }
+  .dim-bg { background: var(--paper-dim); }
+
+  /* ---- fade-in reveal ---- */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.25,0.1,0.25,1), transform 0.7s cubic-bezier(0.25,0.1,0.25,1);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---- hero ---- */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 3rem 1.5rem;
+  }
+  @media (min-width: 768px) { .hero { padding: 3rem 2.5rem; } }
+  .hero-inner {
+    display: flex; flex-direction: column; gap: 3rem; align-items: center;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+  }
+  @media (min-width: 768px) { .hero-inner { flex-direction: row; gap: 2.5rem; } }
+  .hero-col { flex: 1; width: 100%; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 600; color: var(--ink);
+    line-height: 0.98; font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .hero p.tagline {
+    font-family: var(--body); color: var(--ink-soft); font-size: 1.05rem;
+    max-width: 460px; margin-top: 1.5rem; line-height: 1.6;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 2rem;
+    font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink);
+    padding-bottom: 3px;
+  }
+
+  /* ---- terminal ---- */
+  .terminal {
+    background: var(--ink); border-radius: 18px; padding: 1.75rem 1.75rem 1.5rem;
+    box-shadow: 0 24px 60px -20px rgba(27,29,41,0.45); min-height: 260px; width: 100%;
+  }
+  .terminal .dots { display: flex; gap: 6px; margin-bottom: 1.1rem; }
+  .terminal .dots span { width: 10px; height: 10px; border-radius: 999px; opacity: 0.85; }
+  .terminal .lines { font-family: var(--mono); font-size: 0.92rem; line-height: 1.9; }
+  .terminal .prompt-line { color: #E8E4D9; }
+  .terminal .prompt-line .sym { color: var(--amber); }
+  .terminal .output-line { color: #9FB3A8; padding-left: 1rem; }
+  .cursor {
+    display: inline-block; width: 7px; height: 1em; background: var(--amber);
+    margin-left: 2px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  /* ---- about ---- */
+  .about p { font-family: var(--body); color: var(--ink-soft); font-size: 1.1rem; line-height: 1.75; }
+
+  /* ---- education stack ---- */
+  .stack-intro p { font-family: var(--body); color: var(--ink-soft); margin-bottom: 3rem; max-width: 480px; }
+  .stack { position: relative; }
+  .stack::before {
+    content: ""; position: absolute; left: 22px; top: 10px; bottom: 10px;
+    width: 2px; background: var(--rule);
+  }
+  .frames { display: flex; flex-direction: column; gap: 1.5rem; }
+  .frame { display: flex; align-items: flex-start; gap: 1.25rem; }
+  .frame-node {
+    width: 46px; height: 46px; min-width: 46px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--rule);
+    display: flex; align-items: center; justify-content: center; z-index: 1;
+  }
+  .frame.current .frame-node { border-color: var(--amber); }
+  .frame-card {
+    flex: 1; background: var(--paper); border: 1px solid var(--rule);
+    border-left: 4px solid var(--teal); border-radius: 12px; padding: 1.1rem 1.4rem;
+  }
+  .frame.current .frame-card { border-left-color: var(--amber); }
+  .frame-tag {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 0.35rem;
+  }
+  .frame.current .frame-tag { color: var(--amber); }
+  .frame-place { font-family: var(--display); font-weight: 600; font-size: 1.35rem; color: var(--ink); }
+  .frame-detail { font-family: var(--body); color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ---- skills ---- */
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .skill-card {
+    border: 1px solid var(--rule); border-radius: 16px; padding: 1.75rem 1.5rem;
+    background: var(--paper); height: 100%;
+  }
+  .skill-sig { font-family: var(--mono); font-size: 0.85rem; color: var(--amber); margin-bottom: 1rem; }
+  .skill-name { font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--ink); margin-bottom: 0.6rem; }
+  .skill-desc { font-family: var(--body); color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; }
+
+  /* ---- hobbies ---- */
+  .grid-hobbies { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  @media (min-width: 640px) { .grid-hobbies { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 768px) { .grid-hobbies { grid-template-columns: repeat(3, 1fr); } }
+  .hobby-card {
+    border: 1px solid var(--rule); border-radius: 14px; padding: 1.4rem;
+    background: var(--paper); height: 100%;
+  }
+  .hobby-card svg { margin-bottom: 0.9rem; color: var(--teal); width: 20px; height: 20px; }
+  .hobby-name { font-family: var(--body); font-weight: 600; color: var(--ink); font-size: 1rem; margin-bottom: 0.3rem; }
+  .hobby-desc { font-family: var(--body); color: var(--ink-soft); font-size: 0.88rem; }
+
+
+  /* ---- resume ---- */
+  .resume-box {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--paper);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .resume-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 35px -25px rgba(27,29,41,0.45);
+  }
+  .resume-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--paper-dim);
+    color: var(--amber);
+  }
+  .resume-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .resume-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .resume-name {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .resume-label {
+    margin-top: 0.2rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .resume-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .resume-view:hover {
+    opacity: 0.7;
+  }
+  .resume-view svg {
+    width: 14px;
+    height: 14px;
+  }
+  @media (max-width: 520px) {
+    .resume-box {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .resume-view {
+      margin-left: 58px;
+    }
+  }
+
+  /* ---- contact ---- */
+  .contact-inner { text-align: center; }
+  .contact-links { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .email-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono);
+    font-size: 0.85rem; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px;
+    padding: 0.7rem 1.4rem; transition: opacity 0.2s;
+  }
+  .email-pill:hover { opacity: 0.7; }
+  .icon-link { color: var(--ink-soft); transition: opacity 0.2s; }
+  .icon-link:hover { opacity: 0.7; }
+  .icon-link svg { width: 20px; height: 20px; }
+  footer {
+    text-align: center; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-soft);
+    margin-top: 4rem; letter-spacing: 0.05em; padding-bottom: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <span class="logo">JMBR</span>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-col reveal">
+      <div class="eyebrow">Computer Science Student</div>
+      <h1>J Muni<br />Bhargav Reddy</h1>
+      <p class="tagline">I write C and Python, and think in data structures. Currently at Sai
+        University, building a foundation one algorithm at a time.</p>
+      <a href="#education" class="hero-cta">See the stack trace <i data-lucide="arrow-down" style="width:14px;height:14px"></i></a>
+    </div>
+    <div class="hero-col reveal">
+      <div class="terminal">
+        <div class="dots">
+          <span style="background:#E5695B"></span>
+          <span style="background:#E8B84B"></span>
+          <span style="background:#61C554"></span>
+        </div>
+        <div class="lines" id="terminal-lines"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="mid reveal">
+    <div class="eyebrow"><i data-lucide="terminal" style="width:12px;height:12px"></i> About</div>
+    <h2 class="section-title">Still compiling, and that's the fun part.</h2>
+    <p>I'm a computer science student who likes problems that have a clean, correct answer
+      buried somewhere under a messy first attempt. Most of my time goes into C and Python —
+      the former for understanding how things actually work under the hood, the latter for
+      getting ideas out fast — and into data structures &amp; algorithms, which I treat less
+      like a subject and more like a way of thinking about any problem.</p>
+  </div>
+</section>
+
+<section id="education" class="dim-bg">
+  <div class="mid">
+    <div class="reveal">
+      <div class="eyebrow">education.stack()</div>
+      <h2 class="section-title">Where I've called from</h2>
+    </div>
+    <div class="reveal stack-intro">
+      <p>Read top to bottom, like a call stack — most recent frame first, the school that
+        started it all at the base.</p>
+    </div>
+
+    <div class="stack">
+      <div class="frames">
+        <div class="frame current reveal">
+          <div class="frame-node"><i data-lucide="graduation-cap" style="width:18px;height:18px;color:var(--amber)"></i></div>
+          <div class="frame-card">
+            <div class="frame-tag">frame[2] — top of stack, current</div>
+            <div class="frame-place">Sai University</div>
+            <div class="frame-detail">B.Tech, Computer Science</div>
+          </div>
+        </div>
+        <div class="frame reveal">
+          <div class="frame-node"><i data-lucide="graduation-cap" style="width:18px;height:18px;color:var(--teal)"></i></div>
+          <div class="frame-card">
+            <div class="frame-tag">frame[1]</div>
+            <div class="frame-place">Narayana Junior College</div>
+            <div class="frame-detail">Nellore, Andhra Pradesh</div>
+          </div>
+        </div>
+        <div class="frame reveal">
+          <div class="frame-node"><i data-lucide="graduation-cap" style="width:18px;height:18px;color:var(--teal)"></i></div>
+          <div class="frame-card">
+            <div class="frame-tag">frame[0] — base of stack</div>
+            <div class="frame-place">Narayana School</div>
+            <div class="frame-detail">Proddatur, Andhra Pradesh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Toolkit</div>
+      <h2 class="section-title" style="margin-bottom:2.5rem">Skills</h2>
+    </div>
+    <div class="grid-3">
+      <div class="skill-card reveal">
+        <div class="skill-sig">int main(void)</div>
+        <div class="skill-name">C</div>
+        <div class="skill-desc">Where I learned what a pointer actually points to, and why memory isn't free.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-sig">def build(): ...</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-desc">My go-to for turning an idea into something runnable before I overthink it.</div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-sig">O(log n)</div>
+        <div class="skill-name">DSA</div>
+        <div class="skill-desc">Arrays, trees, graphs, and the habit of asking how a solution scales before I ship it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hobbies" class="dim-bg">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Off the clock</div>
+      <h2 class="section-title" style="margin-bottom:2.5rem">Hobbies</h2>
+    </div>
+    <div class="grid-hobbies">
+      <div class="hobby-card reveal">
+        <i data-lucide="trophy"></i>
+        <div class="hobby-name">Competitive Programming</div>
+        <div class="hobby-desc">Solving problems against the clock.</div>
+      </div>
+      <div class="hobby-card reveal">
+        <i data-lucide="activity"></i>
+        <div class="hobby-name">Cricket</div>
+        <div class="hobby-desc">Weekend matches with friends.</div>
+      </div>
+      <div class="hobby-card reveal">
+        <i data-lucide="music"></i>
+        <div class="hobby-name">Music</div>
+        <div class="hobby-desc">Usually playing in the background while I code.</div>
+      </div>
+      <div class="hobby-card reveal">
+        <i data-lucide="book-open"></i>
+        <div class="hobby-name">Reading Tech Blogs</div>
+        <div class="hobby-desc">Keeping up with how others build things.</div>
+      </div>
+      <div class="hobby-card reveal">
+        <i data-lucide="gamepad-2"></i>
+        <div class="hobby-name">Gaming</div>
+        <div class="hobby-desc">Strategy and puzzle games mostly.</div>
+      </div>
+      <div class="hobby-card reveal">
+        <i data-lucide="camera"></i>
+        <div class="hobby-name">Photography</div>
+        <div class="hobby-desc">Capturing places between semesters.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <section id="resume" class="dim-bg">
+    <div class="mid">
+      <div class="reveal">
+        <div class="eyebrow"><i data-lucide="file-text" style="width:12px;height:12px"></i> Resume</div>
+        <h2 class="section-title">My Resume</h2>
+        <p style="font-family:var(--body);color:var(--ink-soft);line-height:1.7;max-width:620px;">
+          View my latest resume online or open the PDF in a new tab.
+        </p>
+      </div>
+
+      <div class="resume-box reveal">
+        <div class="resume-icon">
+          <i data-lucide="file-text"></i>
+        </div>
+        <div class="resume-info">
+          <div class="resume-name">J Muni Bhargav Reddy</div>
+          <div class="resume-label">Resume · PDF</div>
+        </div>
+        <a href="Resume.pdf" target="_blank" rel="noopener" class="resume-view">
+          View Resume
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<section id="contact">
+  <div class="narrow contact-inner">
+    <div class="reveal">
+      <div class="eyebrow" style="justify-content:center">Get in touch</div>
+      <h2 class="section-title" style="font-size:clamp(2rem,6vw,3.5rem)">Let's build something.</h2>
+    </div>
+    <div class="reveal contact-links">
+      <a class="email-pill" href="mailto:bhargavmuni75@gmail.com">
+        <i data-lucide="mail" style="width:15px;height:15px"></i> bhargavmuni75@gmail.com
+      </a>
+      <a class="icon-link" href="https://github.com/munibhargav-1846" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a>
+      <a class="icon-link" href="https://www.linkedin.com/in/muni-bhargav-5b1891389/" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+    </div>
+  </div>
+  <footer id="year-line"></footer>
+</section>
+
+<script>
+  // ---- footer year ----
+  document.getElementById('year-line').textContent =
+    '© ' + new Date().getFullYear() + ' J Muni Bhargav Reddy — built with C, Python & patience';
+
+  // ---- scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach((el) => io.observe(el));
+
+  // ---- terminal typewriter ----
+  const script = [
+    { type: 'prompt', text: 'whoami' },
+    { type: 'output', text: 'J Muni Bhargav Reddy' },
+    { type: 'prompt', text: 'cat focus.txt' },
+    { type: 'output', text: 'C · Python · Data Structures & Algorithms' },
+    { type: 'prompt', text: 'echo $STATUS' },
+    { type: 'output', text: 'learning, building, debugging()' },
+  ];
+  const container = document.getElementById('terminal-lines');
+
+  function typeLine(idx) {
+    if (idx >= script.length) {
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      container.appendChild(cursor);
+      return;
+    }
+    const item = script[idx];
+    const lineEl = document.createElement('div');
+    lineEl.className = item.type === 'prompt' ? 'prompt-line' : 'output-line';
+    if (item.type === 'prompt') {
+      const sym = document.createElement('span');
+      sym.className = 'sym';
+      sym.textContent = '$ ';
+      lineEl.appendChild(sym);
+    }
+    const textSpan = document.createElement('span');
+    lineEl.appendChild(textSpan);
+    container.appendChild(lineEl);
+
+    let charIdx = 0;
+    const speed = item.type === 'prompt' ? 42 : 18;
+    const interval = setInterval(() => {
+      charIdx++;
+      textSpan.textContent = item.text.slice(0, charIdx);
+      if (charIdx >= item.text.length) {
+        clearInterval(interval);
+        setTimeout(() => typeLine(idx + 1), 260);
+      }
+    }, speed);
+  }
+  typeLine(0);
+
+  // ---- lucide icons ----
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.lucide) window.lucide.createIcons();
+  });
+  window.addEventListener('load', () => {
+    if (window.lucide) window.lucide.createIcons();
+  });
+</script>
+
+</body>
+</html>
